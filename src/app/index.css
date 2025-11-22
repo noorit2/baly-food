@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Space+Grotesk:wght@300..700&display=swap');
+@import "tailwindcss";
+
+
+@theme inline{
+  --color-surface-1: hsl(var(--surface-1));
+  --color-surface-2: hsl(var(--surface-2));
+  --color-surface-3: hsl(var(--surface-3));
+
+  --color-primary-text: hsl(var(--text-primary));
+  --color-secondary-text: hsl(var(--text-secondary));
+  --color-body-text: hsl(var(--text-body));
+
+  --color-accent-1: hsl(var(--accent-red));
+  --color-accent-2: hsl(var(--accent-yellow));
+  --color-accent-3: hsl(var(--accent-blue));
+
+  --color-border-1: hsl(var(--border-1));
+  --color-border-2: hsl(var(--border-2));
+
+  --background: hsl(var(--surface-1));
+
+  --breakpoint-xss:320px;
+  --breakpoint-xs: 390px;
+
+  --font-sans: 'Cairo', 'Poppins', 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --text-xxs: 0.625rem;
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-md: 1.125rem;
+    --text-lg: 1.5rem;
+    --text-xl: 2.25rem;
+    --text-2xl: 2.5rem;
+    --text-3xl: 3rem;
+    --text-4xl: 3.5rem;
+    --text-5xl: 5.875rem;
+
+
+}
+
+@layer base {
+  :root {
+    --surface-1: 0, 0%, 100%; 
+    --surface-2: 0, 0%, 96%;    
+    --surface-3: 30, 15%, 91%;  
+
+    --text-primary: 300, 14%, 15%;  
+    --text-secondary: 355, 25%, 55%; 
+    --text-body: 300, 10%, 40%;      
+
+    --accent-red: 359, 69%, 56%;  
+    --accent-yellow: 40, 72%, 59%; 
+    --accent-blue: 228, 88%, 58%;  
+
+    --border-1: 0, 0%, 88%;
+    --border-2: 0, 0%, 82%;
+
+    --primary-950: 300, 14%, 10%;
+    --primary-900: 300, 14%, 15%;
+    --primary-800: 300, 14%, 20%;
+    --primary-700: 300, 14%, 30%;
+    --primary-600: 300, 14%, 40%;
+    --primary-500: 300, 14%, 50%;
+    --primary-400: 300, 14%, 70%;
+    --primary-300: 0, 0%, 92%;
+    --primary-200: 0, 0%, 95%;
+    --primary-100: 0, 0%, 97%;
+
+    --neutral-100: 300, 14%, 15%;
+  }
+}
+
+
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 1rem;
+  max-width: 78.125rem;
+  @media (min-width: var(--breakpoint-sm)) {
+    padding-inline: 1.5rem;
+  }
+  @media (min-width: var(--breakpoint-md)) {
+    padding-inline: 2rem;
+  }
+  @media (min-width: var(--breakpoint-lg)) {
+    padding-inline: 2.5rem;
+  }
+  @media (min-width: var(--breakpoint-xl)) {
+    padding-inline: 3rem;
+  }
+
+}
+@utility no-scrollbar {
+  @apply [scrollbar-width:none] [&::-webkit-scrollbar]:hidden;
+}
+
+@utility text-box-trim{
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+@utility blurry-background{
+  background-color: rgba(255, 255, 255, 0.7);
+  @apply bg-white/70! backdrop-blur-[50px];
+}
+
+@layer component{
+
+  .custom-container {
+    margin-inline: auto;
+    padding-inline: 1rem;
+    max-width: 78.125rem;
+    padding-block: 1rem;
+    @media (min-width: 640px) {
+      padding-inline: 1.5rem;
+      padding-block:1.5rem;
+    }
+    @media (min-width: 750px) {
+      padding-inline: 2rem;
+      padding-block:2rem;
+    }
+    @media (min-width: 1024px) {
+      padding-inline: 2.5rem;
+      padding-block:2.5rem;
+    }
+    @media (min-width: 1280px) {
+      padding-inline: 3rem;
+      padding-block:3rem;
+    }
+  }
+
+  
+}
+
+body{
+  @apply mt-[50px] mb-[76px] text-body-text  bg-surface-1 font-sans antialiased text-sm md:text-md no-scrollbar;
+  
+  isolation: isolate;
+}
+.section{
+  @apply w-full p-3 md:p-4 lg:p-6 no-scrollbar;
+}
+
+
+.h1, .h2, .h3, .h4, .h5 {
+  @apply font-bold text-primary-text;
+}
+
+.h1 { 
+  @apply text-2xl font-bold leading-[1.15] md:text-3xl lg:text-4xl;
+}
+.h2 {
+  @apply text-[2rem] font-bold leading-[1.25]  md:text-2xl;
+}
+.h3 {
+  @apply text-lg font-bold leading-[1.25] md:text-xl;
+}
+.h4{
+  @apply text-md font-bold leading-[1.25] md:text-lg;
+}
+.h5{
+  @apply text-sm md:text-md leading-[130%];
+}
+
+
+
